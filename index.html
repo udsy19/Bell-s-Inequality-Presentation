@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101417">
+<title>Bell's Inequality — Quantum Laboratory</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="deck" class="deck" aria-label="Bell's inequality presentation">
+<header class="topbar"><div class="brand"><span class="brand-mark"><i></i><i></i></span><div><strong>QUANTUM LABORATORY</strong><small>Columbia University · December 7, 2026</small></div></div><div class="chapter" id="chapter">01 / Opening</div><div class="tools"><button id="overview" title="Slide overview (O)" aria-label="Slide overview">☷</button><button id="notesBtn" title="Speaker notes (N)" aria-label="Speaker notes">N</button><button id="pause" title="Pause animation (P)" aria-label="Pause animation">Ⅱ</button><button id="fullscreen" title="Full screen (F)" aria-label="Full screen">⛶</button></div></header>
+<main id="stage" tabindex="-1">
+<section class="slide hero active" data-section="Opening" data-speaker="Udaya" data-time="1:00">
+<div class="hero-visual"><canvas data-scene="hero" aria-label="Animated 3D illustration of an entangled photon pair"></canvas><div class="visual-tag"><span class="live-dot"></span> CONCEPTUAL VISUALIZATION</div></div>
+<div class="hero-copy"><div class="eyebrow"><span>EXPERIMENT 01</span><span class="line"></span> QUANTUM FOUNDATIONS</div><h1>Bell's<br><em>inequality.</em></h1><p>Can the world be explained by local hidden variables?</p><div class="byline">Udaya Vijay Anand <span>·</span> Harmandeep <span>·</span> Sandra <span>·</span> Harriet <span>·</span> Michael</div></div>
+<div class="hero-bottom"><span>POLARIZATION ENTANGLEMENT / CHSH</span><span>15 MIN · LAB DEMONSTRATION</span></div>
+</section>
+
+<section class="slide split" data-section="The question" data-speaker="Udaya" data-time="1:20">
+<div class="copy"><div class="eyebrow">01 / THE QUESTION</div><h2>Two particles.<br>One <em>state.</em></h2><p>Could their outcomes have been fixed in advance?</p><div class="statement"><span class="small-label">EPR PARADOX</span><span>Local hidden variables vs. quantum correlations</span></div><div class="equation">|Ψ⁻⟩ = (|↑↓⟩ − |↓↑⟩) / √2</div><span class="subtle">Same spin basis → opposite outcomes.</span></div>
+<div class="visual"><canvas data-scene="epr" aria-label="Two distant spin particles with opposite measurement outcomes"></canvas><div class="visual-tag">SPIN SINGLET · CONCEPTUAL</div><div class="visual-controls"><button class="action" id="measure">Measure pair <span>↗</span></button><span id="pairOutcome" aria-live="polite">Choose a new trial</span></div></div>
+</section>
+
+<section class="slide split" data-section="Classical vs quantum" data-speaker="Harmandeep" data-time="1:40">
+<div class="copy"><div class="eyebrow">02 / CLASSICAL VS. QUANTUM</div><h2>The difference<br>is <em>measurable.</em></h2><p>For the spin example, conditional probabilities obey different angular laws.</p><div class="equation compact">P(A,B) ≤ P(A,C) + P(C,B)</div><div class="mini-row"><div><span class="small-label">CLASSICAL · 90° VS 45° + 45°</span><strong>0.50 ≤ 0.50</strong></div><div><span class="small-label">QUANTUM</span><strong class="accent">0.50 &gt; 0.293</strong></div></div></div>
+<div class="visual plot-card"><div class="visual-heading"><span>Conditional probability</span><span class="small-label">SPIN SINGLET</span></div><svg id="spinPlot" viewBox="0 0 620 390" role="img" aria-label="Classical linear and quantum sinusoidal conditional probabilities"></svg><div class="sliderrow"><label for="spinAngle">Relative angle <strong id="spinAngleVal">45°</strong></label><input id="spinAngle" type="range" min="0" max="180" value="45" step="1"></div><div class="mini-row readout"><div><span class="small-label">CLASSICAL θ / 180°</span><strong id="classicalP">0.250</strong></div><div><span class="small-label">QUANTUM sin²(θ/2)</span><strong id="quantumP" class="accent">0.146</strong></div></div></div>
+</section>
+
+<section class="slide split" data-section="Photon source" data-speaker="Harmandeep" data-time="1:30">
+<div class="copy"><div class="eyebrow">03 / FROM SPIN TO LIGHT</div><h2>Entanglement<br>from <em>a crystal.</em></h2><p>A pump photon can down-convert into two photons in adjacent type-I BBO crystals.</p><div class="equation">|Φ⁺⟩ = (|HH⟩ + |VV⟩) / √2</div><div class="statement"><span class="small-label">SPONTANEOUS PARAMETRIC DOWN-CONVERSION</span><span>Coherent HH and VV emission paths.</span></div></div>
+<div class="visual"><canvas data-scene="source" aria-label="Animated 3D illustration of pump, BBO crystal pair and emission cones"></canvas><div class="visual-tag">SPDC · SCHEMATIC, NOT TO SCALE</div><div class="visual-controls"><button id="sourceMode" class="action">Show alternative paths <span>↗</span></button><span id="sourceStatus">Coherent superposition</span></div></div>
+</section>
+
+<section class="slide split" data-section="Optical bench" data-speaker="Sandra" data-time="2:00">
+<div class="copy"><div class="eyebrow">04 / THE APPARATUS</div><h2>Follow<br><em>the photons.</em></h2><p>The quED generates photon pairs; the quCR records single detections and coincidences.</p><div class="steps" id="benchSteps"><button data-bench="0" class="active"><b>01</b> Pump + BBO source</button><button data-bench="1"><b>02</b> Folding mirrors</button><button data-bench="2"><b>03</b> Rotating polarizers</button><button data-bench="3"><b>04</b> Long-pass filters + fibers</button><button data-bench="4"><b>05</b> Detectors + coincidence counter</button></div></div>
+<div class="visual"><canvas data-scene="bench" aria-label="Rotatable isometric model of the optical bench"></canvas><div class="visual-tag">quED · SIMPLIFIED OPTICAL LAYOUT</div><div class="visual-controls"><span id="benchHint">The pump illuminates the paired BBO crystals.</span><button id="benchRotate" class="action">Rotate view <span>↻</span></button></div></div>
+</section>
+
+<section class="slide split" data-section="Polarization" data-speaker="Sandra" data-time="1:20">
+<div class="copy"><div class="eyebrow">05 / THE MEASUREMENT</div><h2>Rotate.<br><em>Compare.</em></h2><p>Two independently chosen analyzer angles define the polarization basis.</p><div class="equation">E(α,β) = cos 2(β − α)</div><div class="mini-row"><div><span class="small-label">IDEAL CORRELATION</span><strong class="accent" id="corrValue">+0.707</strong></div><div><span class="small-label">SAME OUTCOME</span><strong id="sameValue">85.4%</strong></div></div><div class="subtle">Ideal Φ⁺ model, not measured data.</div></div>
+<div class="visual"><canvas data-scene="polar" aria-label="3D rotating polarizers with photon paths"></canvas><div class="visual-tag">LIVE POLARIZATION MODEL</div><div class="polar-controls"><div class="sliderrow"><label for="aliceAngle">Alice α <strong id="aliceValue">0°</strong></label><input id="aliceAngle" type="range" min="0" max="180" step="0.5" value="0"></div><div class="sliderrow"><label for="bobAngle">Bob β <strong id="bobValue">22.5°</strong></label><input id="bobAngle" type="range" min="0" max="180" step="0.5" value="22.5"></div><div class="probbar"><i id="sameBar"></i></div><div class="prob-label"><span>Same</span><span>Opposite</span></div></div></div>
+</section>
+
+<section class="slide split" data-section="CHSH" data-speaker="Harriet" data-time="1:40">
+<div class="copy"><div class="eyebrow">06 / THE BELL TEST</div><h2>Four settings.<br><em>One bound.</em></h2><div class="equation chsh">S = E(α,β) + E(α′,β)<br>− E(α,β′) + E(α′,β′)</div><div class="metric-pair"><div><span class="small-label">LOCAL HIDDEN VARIABLES</span><strong>2</strong></div><div><span class="small-label">QUANTUM MAXIMUM</span><strong class="accent">2√2</strong></div></div><p class="subtle">For local models, each deterministic CHSH expression is ±2; averaging cannot exceed |S| = 2.</p></div>
+<div class="visual plot-card"><div class="visual-heading"><span>Four ideal correlations</span><span class="small-label">CLICK A SETTING</span></div><div id="chshGrid" class="chsh-grid"></div><div class="dial-result"><div class="small-label">SELECTED SETTING</div><div id="chshDetail">α = 0° · β = 22.5°</div><div class="chsh-meter"><span></span><b></b></div><div class="meterlabels"><span>0</span><span>LOCAL 2</span><span>2.828</span></div></div></div>
+</section>
+
+<section class="slide split" data-section="Acquisition" data-speaker="Harriet" data-time="1:30">
+<div class="copy"><div class="eyebrow">07 / EXPERIMENTAL PROCEDURE</div><h2>16 counts.<br><em>Four E values.</em></h2><p>Rotate each analyzer by 90° to recover the four outcome combinations per setting.</p><div class="equation compact">E = (N₊₊ + N₋₋ − N₊₋ − N₋₊) / ΣN</div><div class="statement"><span class="small-label">MANUAL PROTOCOL</span><span>10 seconds per setting · 16 settings</span></div><div class="subtle">Use equal integration time; repeat if drift is suspected.</div></div>
+<div class="visual plot-card"><div class="visual-heading"><span>Coincidence acquisition</span><span class="small-label">SIMULATED DEMO</span></div><div id="acqMatrix" class="acq-grid"></div><div class="acq-bottom"><div><span class="small-label">COMPLETED</span><strong id="acqCount">0 / 16</strong></div><button class="action" id="acquire">Run simulated scan <span>▶</span></button><button id="resetScan" class="quiet">Reset</button></div><div class="thin-progress"><i id="scanProgress"></i></div></div>
+</section>
+
+<section class="slide split" data-section="Challenges" data-speaker="Michael" data-time="1:10">
+<div class="copy"><div class="eyebrow">08 / EXPERIMENTAL LIMITATIONS</div><h2>Real light.<br><em>Real noise.</em></h2><p>Not every detection is a correlated photon pair.</p><div class="statement"><span class="small-label">DISCUSSION PROMPT</span><span>Which of these did we actually observe in the lab?</span></div><p class="subtle">These are documented possible issues, not a claim about our team's experience.</p></div>
+<div class="visual issues"><div class="issue"><span class="index">01</span><div><h3>Alignment</h3><p>Asymmetric collection reduces pair coupling.</p></div><span class="issue-art alignment"><i></i><i></i><i></i></span></div><div class="issue"><span class="index">02</span><div><h3>Accidentals</h3><p>Independent detections can fall in the same time window.</p></div><span class="issue-art accidentals"><i></i><i></i><i></i><i></i></span></div><div class="issue"><span class="index">03</span><div><h3>Visibility</h3><p>Unequal HH and VV amplitudes or reduced coherence.</p></div><span class="issue-art visibility"><i></i><i></i></span></div><div class="issue"><span class="index">04</span><div><h3>Counting statistics</h3><p>Finite counts produce Poisson uncertainty.</p></div><span class="issue-art counts"><i></i><i></i><i></i><i></i></span></div></div>
+</section>
+
+<section class="slide results" data-section="Results" data-speaker="Michael" data-time="1:20">
+<div class="results-copy"><div class="eyebrow">09 / THE RESULT</div><h2>Did we cross<br><em>the classical limit?</em></h2><div id="resultMode" class="mode-tabs" role="group" aria-label="Result data mode"><button data-mode="actual" class="active">Our data</button><button data-mode="ideal">Ideal model</button><button data-mode="manual">Manual example</button></div><div class="result-value" id="resultValue">—</div><div id="resultCaption" class="result-caption">Team measurements not yet entered.</div><div class="result-scale"><div class="scale-rail"><i id="resultMarker" hidden></i><b></b><span></span></div><div class="scale-labels"><span>0</span><span>Classical 2</span><span>2√2</span><span>4</span></div></div><button class="action" id="editData">Enter coincidence counts <span>↗</span></button></div>
+<div class="visual plot-card result-chart"><div class="visual-heading"><span id="resultChartTitle">Measured correlation terms</span><span id="dataLabel" class="small-label">AWAITING DATA</span></div><div id="resultBars" class="result-bars"></div><div class="result-foot" id="resultFoot">Enter four counts for each of the four angle pairs. The calculator uses the stated CHSH sign convention and independent Poisson errors.</div></div>
+</section>
+
+<section class="slide outro" data-section="Conclusion" data-speaker="All" data-time="0:30">
+<div class="outro-visual"><canvas data-scene="hero" aria-label="Two entangled photons"></canvas></div>
+<div class="outro-copy"><div class="eyebrow">10 / CONCLUSION</div><h2>Correlation<br><em>beyond classical.</em></h2><p>Quantum mechanics predicts |S| ≤ 2√2.<br>Local hidden-variable theories require |S| ≤ 2.</p><div id="conclusion" class="statement">Our conclusion depends on our recorded counts.</div><h3>Questions?</h3><div class="byline">Udaya · Harmandeep · Sandra · Harriet · Michael</div></div>
+</section>
+</main>
+<footer class="bottom"><div class="footer-left"><span class="slide-num" id="slideNum">01 <span>/ 11</span></span><span class="speaker" id="speaker">Udaya · 1:00</span></div><div id="progress" class="progress" aria-label="Slide navigation"></div><div class="nav"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div></footer>
+</div>
+<dialog id="overviewDialog"><div class="dialog-head"><div><div class="eyebrow">PRESENTATION NAVIGATION</div><h2>Scenes</h2></div><button class="close" data-close="overviewDialog" aria-label="Close">×</button></div><div id="sceneList" class="scene-list"></div><p class="subtle">← / → Navigate · F Full screen · N Notes · P Pause · O Overview</p></dialog>
+<dialog id="notesDialog"><div class="dialog-head"><div><div class="eyebrow">PRESENTER VIEW</div><h2 id="notesTitle">Speaker notes</h2></div><button class="close" data-close="notesDialog" aria-label="Close">×</button></div><div id="notesContent" class="notes-content"></div><div class="source-note">Sources: supplied <cite>Bell’s Inequality Experiment</cite> lecture slides, pp. 3–17; qutools <cite>quED Manual V2.0</cite> (19 Oct 2021), §§1.2, 1.4.5, 1.5, 2.1. Manufacturer example: Fig. 2.4, printed p. 30. No group measurements were included.</div></dialog>
+<dialog id="dataDialog"><div class="dialog-head"><div><div class="eyebrow">TEAM MEASUREMENTS</div><h2>Coincidence counts</h2></div><button class="close" data-close="dataDialog" aria-label="Close">×</button></div><p>Enter raw integer counts for equal integration times. In each row, − means that analyzer is rotated 90° from the listed angle. Do not enter rates as counts for uncertainty.</p><form id="dataForm"><div id="dataInputs" class="data-inputs"></div><label for="labIssue" class="small-label">ACTUAL LAB PROBLEMS / OBSERVATIONS (OPTIONAL)</label><textarea id="labIssue" rows="3" placeholder="What happened in your experiment?"></textarea><p class="subtle" id="dataMessage" aria-live="polite">Saved only in this browser; no data is uploaded.</p><div class="dialog-actions"><button type="button" class="quiet" id="clearData">Clear</button><button type="button" class="quiet" id="exportData">Export JSON</button><button class="action" type="submit">Calculate &amp; save ↗</button></div></form></dialog>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+</body>
+</html>
